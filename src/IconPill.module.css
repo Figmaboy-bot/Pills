@@ -1,0 +1,76 @@
+.pill {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.04);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  overflow: clip;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillActive {
+  background: transparent;
+}
+
+.accentBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.iconWrap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  transition: opacity 0s;
+}
+
+.iconTop {
+  position: absolute;
+  inset: 0;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-color);
+  white-space: nowrap;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding-left: 0;
+  transition:
+    max-width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    padding-left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.labelVisible {
+  max-width: 120px;
+  opacity: 1;
+  padding-left: 8px;
+}
