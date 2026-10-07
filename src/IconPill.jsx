@@ -1,25 +1,39 @@
 import { useState } from 'react'
+import { ICONS } from './icons'
 import styles from './IconPill.module.css'
 
-export function IconPill({ config }) {
+export function IconPill({ config, selected, onSelect }) {
   const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const active = hovered || focused || selected
 
   return (
     <button
-      className={`${styles.pill} ${hovered ? styles.pillActive : ''}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{ '--accent': config.accent, '--text-color': config.color }}
+      type="button"
+      className={styles.pill}
+      data-active={active || undefined}
+      data-icon={config.id}
+      aria-pressed={selected}
+      onClick={onSelect}
+      // Mouse only: touch fires enter/leave on tap, which would leave pills stuck open.
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(e.currentTarget.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+      style={{
+        '--accent': config.accent,
+        '--text-color': config.color,
+        '--icon-color': config.iconColor,
+      }}
     >
-      <span className={styles.accentBar} style={{ width: hovered ? '100%' : '0px' }} />
+      <span className={styles.accent} />
 
-      <span className={styles.iconWrap}>
-        <img src={config.iconIdle}   alt="" className={styles.icon} style={{ opacity: hovered ? 0 : 1 }} />
-        <img src={config.iconActive} alt="" className={`${styles.icon} ${styles.iconTop}`} style={{ opacity: hovered ? 1 : 0, filter: config.iconFilter }} />
-      </span>
+      <span className={styles.iconWrap}>{ICONS[config.id]}</span>
 
-      <span className={`${styles.label} ${hovered ? styles.labelVisible : ''}`}>
-        {config.label}
+      <span className={styles.labelTrack}>
+        <span className={styles.labelClip}>
+          <span className={styles.label}>{config.label}</span>
+        </span>
       </span>
     </button>
   )
